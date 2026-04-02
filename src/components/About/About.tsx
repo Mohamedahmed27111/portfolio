@@ -36,13 +36,13 @@ const highlights = [
     ),
     label: "Focus",
     value: "Front-End",
-    sub: "React · Vue · Next.js",
+    sub: "React · Vue · Next.js · Nuxt.js",
   },
 ];
 
 const skills = [
   "React.js", "Next.js", "Vue.js", "Nuxt.js",
-  "TypeScript", "Tailwind CSS", "SCSS", "Framer Motion",
+  "TypeScript", "Tailwind CSS", "SCSS",
 ];
 
 const fadeUp = (delay = 0) => ({
