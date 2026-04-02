@@ -42,6 +42,13 @@ const completedProjects: Project[] = [
     tech: ["Nuxt 3", "Tailwind CSS", "Deezer API", "Last.fm API", "Genius API"],
     live: "https://vibellyy.netlify.app/",
   },
+  {
+    title: "CRUD Item Manager",
+    description:
+      "Built with Next.js 16, React 19, and Tailwind CSS, featuring item and category management with a clean, component-based architecture. Includes custom hooks, local storage handling, and modern UI elements to demonstrate scalable CRUD operations.",
+    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Custom Hooks", "Local Storage"],
+    live: "https://crud8.netlify.app/",
+  },
 ];
 
 const container = {
