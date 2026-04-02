@@ -122,8 +122,8 @@ export default function Navbar() {
                 href={link.href}
                 className={styles.mobileLink}
                 onClick={() => setMobileOpen(false)}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >
                 {link.label}

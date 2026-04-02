@@ -13,8 +13,14 @@ export default function SectionWrapper({ children, id, className = "" }: Props) 
   return (
     <motion.section
       id={id}
-      className={`px-4 sm:px-6 lg:px-12 ${className}`}
-      style={{ paddingTop: "3rem", paddingBottom: "3rem" }}
+      className={className}
+      style={{
+        paddingTop: "4rem",
+        paddingBottom: "4rem",
+        paddingLeft: "1.5rem",
+        paddingRight: "1.5rem",
+        overflow: "hidden",
+      }}
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}

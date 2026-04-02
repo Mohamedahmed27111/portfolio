@@ -71,13 +71,13 @@ export default function About() {
           </h3>
 
           <p className={styles.bio}>
-            Front-End Developer with a solid foundation in modern web development and a strong focus on
-            building responsive, user-friendly interfaces. Recently earned a{" "}
-            <strong>BSc in Computer Science</strong> (Grade: Very Good). Skilled in{" "}
-            <strong>React.js</strong> with additional experience in <strong>Vue.js</strong> and{" "}
-            <strong>Nuxt.js</strong>. Completed a technical internship and developed multiple front-end
-            applications as part of learning and academic practice. Eager to contribute to dynamic
-            front-end teams and grow through practical experience.
+            Front-End Developer with a <strong>BSc in Computer Science</strong> and proven experience
+            delivering responsive, high-performance web applications using <strong>React.js</strong>,{" "}
+            <strong>Vue.js</strong>, and <strong>Nuxt.js</strong>. Built production UIs at a technical
+            internship and developed internal tooling at a transportation engineering firm. Comfortable
+            with full API integration workflows, component architecture design, and cross-framework
+            development — consistently focused on shipping clean, maintainable code that solves real
+            user problems.
           </p>
 
           <div className={styles.skillsRow}>
@@ -97,8 +97,8 @@ export default function About() {
         {/* ── Right: highlight cards ── */}
         <motion.div
           className={styles.right}
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.25 }}
         >
