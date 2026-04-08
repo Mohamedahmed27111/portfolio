@@ -6,7 +6,7 @@ import styles from "./Experience.module.scss";
 
 const experiences = [
   {
-    role: "Software Engineer",
+    role: "Software Engineer & Business Analyst",
     company: "CEPAC",
     period: "November 2025 – Present",
     isCurrent: true,

@@ -73,7 +73,7 @@ export default function About() {
           <p className={styles.bio}>
             Front-End Developer with a <strong>BSc in Computer Science</strong> and proven experience
             delivering responsive, high-performance web applications using <strong>React.js</strong>,{" "}
-            <strong>Vue.js</strong>, and <strong>Nuxt.js</strong>. Built production UIs at a technical
+            <strong>Next.js</strong>, <strong>Vue.js</strong>, and <strong>Nuxt.js</strong>. Built production UIs at a technical
             internship and developed internal tooling at a transportation engineering firm. Comfortable
             with full API integration workflows, component architecture design, and cross-framework
             development — consistently focused on shipping clean, maintainable code that solves real
