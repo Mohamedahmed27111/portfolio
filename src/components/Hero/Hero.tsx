@@ -88,7 +88,7 @@ export default function Hero() {
           <a href="#projects" className={styles.primaryBtn} data-cursor-hover>
             View Projects
           </a>
-          <a href="/Mohamed_Ahmed_Resume.pdf" download className={styles.secondaryBtn} data-cursor-hover>
+          <a href="/Mohamed_Ahmed.pdf" download className={styles.secondaryBtn} data-cursor-hover>
             Download resume
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />

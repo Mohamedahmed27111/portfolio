@@ -19,14 +19,14 @@ const completedProjects: Project[] = [
     description:
       "A fan-built website dedicated to the Mercedes-AMG Petronas F1 Team. Features team info, driver profiles, and race highlights with dynamic content and smooth animations.",
     tech: ["React.js", "SCSS", "Framer Motion"],
-    live: "https://mercedes-amg-f1.netlify.app/",
+    live: "https://mercedes-amg-seven.vercel.app/",
   },
   {
     title: "MovieMaze",
     description:
       "A movie discovery platform powered by the TMDb API. Browse trending, top-rated, and upcoming movies with detailed info, trailers, and a sleek search experience.",
     tech: ["React.js", "TMDb API", "Tailwind CSS"],
-    live: "https://movieemaze.netlify.app/",
+    live: "https://movie-maze-delta.vercel.app/",
   },
   {
     title: "SerenadeSphere",
@@ -40,14 +40,14 @@ const completedProjects: Project[] = [
     description:
       "A personalized music discovery web app delivering tailored recommendations based on user preferences. Integrates Deezer, Last.fm, and Genius APIs for music data, smart lyrics (Arabic + global), and real-time search in a modern dark UI.",
     tech: ["Nuxt 3", "Tailwind CSS", "Deezer API", "Last.fm API", "Genius API"],
-    live: "https://vibellyy.netlify.app/",
+    live: "https://vibely-five.vercel.app/",
   },
   {
     title: "CRUD Item Manager",
     description:
       "Built with Next.js 16, React 19, and Tailwind CSS, featuring item and category management with a clean, component-based architecture. Includes custom hooks, local storage handling, and modern UI elements to demonstrate scalable CRUD operations.",
     tech: ["Next.js 16", "React 19", "Tailwind CSS", "Custom Hooks", "Local Storage"],
-    live: "https://crud8.netlify.app/",
+    live: "https://crud-omega-nine-60.vercel.app/",
   },
 ];
 
