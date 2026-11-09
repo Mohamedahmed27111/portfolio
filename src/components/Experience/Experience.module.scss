@@ -1,219 +1,89 @@
-.label {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: 0.5rem;
-}
-
-.heading {
-  text-align: center;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  margin-bottom: 3rem;
-  letter-spacing: -0.02em;
-
-  @media (max-width: 768px) {
-    margin-bottom: 2rem;
-  }
-}
-
-.timeline {
+.route {
   position: relative;
-  max-width: 700px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
+  gap: 2.75rem;
+  padding-left: 2.25rem;
 
-.line {
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--primary), transparent);
-
-  @media (max-width: 640px) {
-    left: 16px;
+  /* the line */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+    /* the line is drawn as you scroll down the page */
+    transform-origin: top;
+    transform: scaleY(var(--p, 1));
   }
 }
 
-.timelineItem {
+.stop[data-in] .station {
+  animation: stationPop 0.5s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes stationPop {
+  from {
+    transform: scale(0);
+  }
+}
+
+.stop {
   position: relative;
-  margin-left: 52px;
-  padding: 1.75rem;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.5rem 2rem;
 
-  &:hover {
-    border-color: rgba(99, 102, 241, 0.2);
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.08);
-  }
-
-  @media (max-width: 640px) {
-    margin-left: 44px;
-    padding: 1.25rem;
-  }
-
-  @media (max-width: 400px) {
-    margin-left: 36px;
-    padding: 1rem;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
   }
 }
 
-.dot {
+.station {
   position: absolute;
-  left: -42px;
-  top: 2rem;
-  width: 14px;
-  height: 14px;
-  background: var(--primary);
+  left: -2.25rem;
+  top: 0.35rem;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 3px solid var(--background);
-
-  @media (max-width: 640px) {
-    left: -36px;
-    width: 12px;
-    height: 12px;
-  }
+  background: var(--bg);
+  border: 4px solid var(--primary);
 }
 
-.pulse {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: var(--primary);
-  animation: pulseAnim 2s infinite;
-}
-
-@keyframes pulseAnim {
-  0% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.2);
-  }
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-}
-
-.role {
-  font-size: 1.1rem;
-  font-weight: 600;
-
-  @media (max-width: 480px) {
-    font-size: 1rem;
-  }
-}
-
-.company {
-  font-size: 0.9rem;
-  color: var(--primary-light);
-  font-weight: 500;
+.current .station {
+  background: var(--accent);
+  border-color: var(--ink);
 }
 
 .period {
-  padding: 0.25rem 0.75rem;
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  padding-top: 0.15rem;
+}
+
+.role {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.org {
   color: var(--muted);
-  white-space: nowrap;
-}
-
-.current {
-  background: rgba(99, 102, 241, 0.1);
-  border-color: rgba(99, 102, 241, 0.2);
-  color: var(--primary-light);
-}
-
-.description {
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.techStack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.techBadge {
-  padding: 0.25rem 0.625rem;
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.periodWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
-
-  @media (max-width: 480px) {
-    align-items: flex-start;
-  }
-}
-
-.certLink {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--primary-light);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: opacity 0.2s;
-
-  &:hover {
-    opacity: 0.75;
-  }
-}
-
-.location {
-  color: var(--muted);
-  font-weight: 400;
+  margin: 0.25rem 0 1rem;
 }
 
 .bullets {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.7;
+  gap: 0.7rem;
+  max-width: 44rem;
 
   li {
-    position: relative;
     padding-left: 1.1rem;
+    position: relative;
 
     &::before {
       content: "";
@@ -222,51 +92,43 @@
       top: 0.7em;
       width: 6px;
       height: 6px;
+      background: var(--ink);
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
     }
   }
 }
 
 .extras {
-  max-width: 700px;
-  margin: 2rem auto 0;
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 1.5px solid var(--ink);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 3rem;
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
-.extraCard {
-  padding: 1.5rem;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
 .extraTitle {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.extraMeta {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 0.4rem;
+.eduName {
+  font-weight: 600;
 }
 
-.certList {
-  list-style: none;
+.muted {
+  color: var(--muted);
+}
+
+.certs {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  font-size: 0.85rem;
 }

@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { motion } from "framer-motion";
-import SectionWrapper from "@/components/SectionWrapper/SectionWrapper";
 import styles from "./Contact.module.scss";
 
 interface FormData {
@@ -11,187 +9,123 @@ interface FormData {
   message: string;
 }
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}
+type FormErrors = Partial<Record<keyof FormData, string>>;
+
+const links = [
+  { label: "Email", value: "mohamedahmed27169@gmail.com", href: "mailto:mohamedahmed27169@gmail.com" },
+  { label: "Phone", value: "+20 100 659 0914", href: "tel:+201006590914" },
+  { label: "LinkedIn", value: "mohamed-ahmed-1b036527b", href: "https://www.linkedin.com/in/mohamed-ahmed-1b036527b/" },
+  { label: "GitHub", value: "Mohamedahmed27111", href: "https://github.com/Mohamedahmed27111" },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState<FormData>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Invalid email address";
-    }
-    if (!formData.message.trim()) newErrors.message = "Message is required";
-    else if (formData.message.trim().length < 10) newErrors.message = "Message must be at least 10 characters";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const next: FormErrors = {};
+    if (!formData.name.trim()) next.name = "Enter your name.";
+    if (!formData.email.trim()) next.email = "Enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) next.email = "Enter a valid email address, like name@example.com.";
+    if (!formData.message.trim()) next.message = "Write a message.";
+    else if (formData.message.trim().length < 10) next.message = "Write at least 10 characters.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (validate()) {
-      const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-      );
-      window.location.href = `mailto:mohamedahmed27169@gmail.com?subject=${subject}&body=${body}`;
-      setSubmitted(true);
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setSubmitted(false), 4000);
-    }
+    if (!validate()) return;
+    const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+    window.location.href = `mailto:mohamedahmed27169@gmail.com?subject=${subject}&body=${body}`;
+    setOpened(true);
+    setFormData({ name: "", email: "", message: "" });
   };
 
+  const set = (key: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFormData({ ...formData, [key]: e.target.value });
+
   return (
-    <SectionWrapper id="contact">
-      <motion.p
-        className={styles.label}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-      >
-        Get In Touch
-      </motion.p>
-      <motion.h2
-        className={styles.heading}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1 }}
-      >
-        Contact Me
-      </motion.h2>
-
-      <div className={styles.grid}>
-        <motion.div
-          className={styles.info}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h3 className={styles.infoTitle}>Let&apos;s work together</h3>
-          <p className={styles.infoText}>
-            I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+    <section id="contact" className="section">
+      <div className={`wrap ${styles.grid}`}>
+        <div>
+          <h2 className="h2" data-reveal="head">Contact</h2>
+          <p className={styles.intro} data-reveal="up">
+            I&apos;m open to full-stack and front-end roles, and to freelance projects. Email is the fastest way to reach me.
           </p>
+          <ul className={styles.links} data-reveal="up" style={{ "--i": 1 } as React.CSSProperties}>
+            {links.map((l) => (
+              <li key={l.label}>
+                <span className={styles.linkLabel}>{l.label}</span>
+                <a
+                  href={l.href}
+                  className="ulink"
+                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {l.value}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className={styles.contactItems}>
-            <div className={styles.contactItem}>
-              <div className={styles.contactIcon}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </div>
-              <div>
-                <p className={styles.contactLabel}>Location</p>
-                <p className={styles.contactValue}>El Nozha, Cairo, Egypt</p>
-              </div>
-            </div>
-            <div className={styles.contactItem}>
-              <div className={styles.contactIcon}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </div>
-              <div>
-                <p className={styles.contactLabel}>Email</p>
-                <p className={styles.contactValue}>mohamedahmed27169@gmail.com</p>
-              </div>
-            </div>
-            <div className={styles.contactItem}>
-              <div className={styles.contactIcon}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </div>
-              <div>
-                <p className={styles.contactLabel}>Phone</p>
-                <a href="tel:+201006590914" className={styles.contactValue}>+20 100 659 0914</a>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.form
-          className={`${styles.form} glass`}
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          noValidate
-        >
+        <form className={styles.form} onSubmit={handleSubmit} noValidate data-reveal="pop" style={{ "--i": 1 } as React.CSSProperties}>
           <div className={styles.field}>
-            <label htmlFor="name" className={styles.fieldLabel}>Name</label>
+            <label htmlFor="name">Name</label>
             <input
               id="name"
               type="text"
-              className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
-              placeholder="Your name"
+              autoComplete="name"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={set("name")}
               maxLength={100}
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? "name-error" : undefined}
             />
-            {errors.name && <span className={styles.error}>{errors.name}</span>}
+            {errors.name && <span id="name-error" className={styles.error}>{errors.name}</span>}
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="email" className={styles.fieldLabel}>Email</label>
+            <label htmlFor="email">Email</label>
             <input
               id="email"
               type="email"
-              className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
-              placeholder="your@email.com"
+              autoComplete="email"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={set("email")}
               maxLength={200}
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "email-error" : undefined}
             />
-            {errors.email && <span className={styles.error}>{errors.email}</span>}
+            {errors.email && <span id="email-error" className={styles.error}>{errors.email}</span>}
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="message" className={styles.fieldLabel}>Message</label>
+            <label htmlFor="message">Message</label>
             <textarea
               id="message"
-              className={`${styles.textarea} ${errors.message ? styles.inputError : ""}`}
-              placeholder="Your message..."
               rows={5}
               value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              onChange={set("message")}
               maxLength={2000}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
             />
-            {errors.message && <span className={styles.error}>{errors.message}</span>}
+            {errors.message && <span id="message-error" className={styles.error}>{errors.message}</span>}
           </div>
 
-          <button type="submit" className={styles.submitBtn} data-cursor-hover>
-            Send Message
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
+          <button type="submit" className={styles.submit}>
+            Open in email app
           </button>
-
-          {submitted && (
-            <motion.div
-              className={styles.success}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              Thank you! Your message has been sent successfully.
-            </motion.div>
-          )}
-        </motion.form>
+          <p className={styles.note} role="status">
+            {opened
+              ? "Your email app should open with the message ready to send."
+              : "This opens your email app with the message filled in."}
+          </p>
+        </form>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

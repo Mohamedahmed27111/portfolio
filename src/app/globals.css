@@ -1,41 +1,39 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-light: var(--primary-light);
-  --color-accent: var(--accent);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-muted: var(--muted);
-  --color-surface: var(--surface);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/*
+  Design language: transit signage in violet.
+  Lilac-grey and deep aubergine neutrals, one electric violet, one gold accent.
+  The only "loud" element is the license plate in the hero.
+*/
 
 :root {
-  --background: #0a0a0f;
-  --foreground: #e4e4e7;
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --accent: #22d3ee;
-  --card: rgba(255, 255, 255, 0.05);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --muted: #71717a;
-  --surface: rgba(255, 255, 255, 0.06);
+  --bg: #ece8f5;
+  --surface: #f8f6fd;
+  --ink: #1b1426;
+  --muted: #5b5370;
+  --line: #cdc4e0;
+  --primary: #5b2ee0;
+  --on-primary: #ffffff;
+  --link: #5b2ee0;
+  --accent: #ffc21a;
+  --focus: #1b1426;
 }
 
-[data-theme="light"] {
-  --background: #fafafa;
-  --foreground: #18181b;
-  --primary: #4f46e5;
-  --primary-light: #6366f1;
-  --accent: #0891b2;
-  --card: rgba(0, 0, 0, 0.02);
-  --card-border: rgba(0, 0, 0, 0.08);
-  --muted: #a1a1aa;
-  --surface: rgba(0, 0, 0, 0.03);
+[data-theme="dark"] {
+  --bg: #130e1f;
+  --surface: #1d1630;
+  --ink: #f2eefb;
+  --muted: #a99fc0;
+  --line: #352a4f;
+  --primary: #7c3aed;
+  --on-primary: #ffffff;
+  --link: #b79cff;
+  --accent: #ffc21a;
+  --focus: #ffc21a;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
 }
 
 * {
@@ -44,39 +42,19 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  overflow-x: hidden;
-  max-width: 100vw;
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-::selection {
-  background: var(--primary);
-  color: #fff;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -84,20 +62,153 @@ a {
   text-decoration: none;
 }
 
-.glass {
-  background: var(--card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--card-border);
+ul {
+  list-style: none;
 }
 
-.glow {
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15), 0 0 60px rgba(99, 102, 241, 0.05);
+::selection {
+  background: var(--accent);
+  color: #1b1426;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary-light), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Shared layout ── */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5.5rem 0;
+
+  @media (max-width: 640px) {
+    padding: 4rem 0;
+  }
+}
+
+/* Road centre line used as the divider between sections */
+.centerline {
+  height: 4px;
+  max-width: 1120px;
+  margin: 0 auto;
+  width: calc(100% - 3rem);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 28px, transparent 28px 52px);
+  opacity: 0.9;
+  transform-origin: left center;
+}
+
+.display {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+.h2 {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 3rem;
+
+  @media (max-width: 640px) {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Link with underline that thickens on hover */
+.ulink {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 0.15s;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* ── Scroll reveals ──
+   ScrollEffects.tsx adds [data-in] when an element enters the viewport.
+   Elements are only hidden when JS is running (html.js), so the page
+   still reads fine without it. Stagger with style="--i: n". */
+.js [data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+
+.js [data-reveal][data-in] {
+  animation: reveal-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal="head"][data-in] {
+  animation-name: reveal-head;
+  animation-duration: 0.9s;
+}
+
+.js [data-reveal="line"][data-in] {
+  animation-name: reveal-line;
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.js [data-reveal="pop"][data-in] {
+  animation-name: reveal-pop;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes reveal-head {
+  from {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(0 0 -25% 0);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js [data-reveal]:not([data-in]) {
+    opacity: 1;
+  }
 }
