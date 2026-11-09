@@ -5,10 +5,16 @@ import { motion } from "framer-motion";
 import styles from "./Hero.module.scss";
 
 const titles = [
-  "Front-End Developer",
-  "React.js Specialist",
-  "Next.js Developer",
-  "UI/UX Enthusiast",
+  "Software Engineer",
+  "Full-Stack Developer",
+  "React & Next.js Engineer",
+  "Node.js & PostgreSQL",
+];
+
+const stats = [
+  { value: "40+", label: "REST endpoints shipped" },
+  { value: "96%", label: "Plate-recognition accuracy" },
+  { value: "A+", label: "Graduation project" },
 ];
 
 export default function Hero() {
@@ -76,7 +82,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 3.0, duration: 0.6 }}
         >
-          Building modern, fast & scalable web experiences with React & Next.js
+          Building production web applications end to end — from polished React interfaces to Express APIs and PostgreSQL.
         </motion.p>
 
         <motion.div
@@ -95,6 +101,21 @@ export default function Hero() {
             </svg>
           </a>
         </motion.div>
+
+
+        <motion.ul
+          className={styles.stats}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 3.5, duration: 0.6 }}
+        >
+          {stats.map((s) => (
+            <li key={s.label} className={styles.stat}>
+              <span className={styles.statValue}>{s.value}</span>
+              <span className={styles.statLabel}>{s.label}</span>
+            </li>
+          ))}
+        </motion.ul>
 
         <motion.div
           className={styles.scrollIndicator}

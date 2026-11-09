@@ -15,39 +15,32 @@ interface Project {
 
 const completedProjects: Project[] = [
   {
-    title: "Mercedes-AMG F1 Fan Website",
+    title: "Commuter — Ride-Booking Platform",
     description:
-      "A fan-built website dedicated to the Mercedes-AMG Petronas F1 Team. Features team info, driver profiles, and race highlights with dynamic content and smooth animations.",
-    tech: ["React.js", "SCSS", "Framer Motion"],
-    live: "https://mercedes-amg-seven.vercel.app/",
+      "Full-stack ride-booking platform with passenger, driver, and admin portals backed by a REST API of 40+ endpoints covering booking, fare calculation, ratings, and notifications. Integrates an online payment gateway with server-side verification and a wallet supporting combined wallet-and-card payments. Includes trip cancellation with refund and penalty rules, and a driver onboarding flow with document upload and verification.",
+    tech: ["Next.js", "TypeScript", "Express.js", "PostgreSQL"],
+    live: "https://commuter.site/",
+  },
+  {
+    title: "Arabic License Plate Recognition",
+    description:
+      "Graduation project (Grade: A+). Led a team of 6 students to build a computer vision system for Arabic license plates, achieving 96% recognition accuracy across 500+ test images using Python. Designed a React frontend integrated with a Python backend via REST API and presented technical demonstrations.",
+    tech: ["Python", "Computer Vision", "React.js", "REST API"],
+    github: "https://github.com/Mohamedahmed27111/Graduation-Project",
   },
   {
     title: "MovieMaze",
     description:
-      "A movie discovery platform powered by the TMDb API. Browse trending, top-rated, and upcoming movies with detailed info, trailers, and a sleek search experience.",
-    tech: ["React.js", "TMDb API", "Tailwind CSS"],
+      "Movie search app built with React and the TMDb API, featuring debounced search (300ms) to optimize API calls, genre-based filtering, and a responsive design.",
+    tech: ["React.js", "TMDb API", "Responsive Design"],
     live: "https://movie-maze-delta.vercel.app/",
   },
   {
-    title: "SerenadeSphere",
+    title: "Mercedes-AMG F1 Landing Page",
     description:
-      "A music exploration app using the Last.fm API. Discover top artists, albums, and tracks with an immersive UI designed for music lovers.",
-    tech: ["React.js", "Last.fm API", "SCSS"],
-    live: "https://serenade-sphere.vercel.app/",
-  },
-  {
-    title: "Vibely",
-    description:
-      "A personalized music discovery web app delivering tailored recommendations based on user preferences. Integrates Deezer, Last.fm, and Genius APIs for music data, smart lyrics (Arabic + global), and real-time search in a modern dark UI.",
-    tech: ["Nuxt 3", "Tailwind CSS", "Deezer API", "Last.fm API", "Genius API"],
-    live: "https://vibely-five.vercel.app/",
-  },
-  {
-    title: "CRUD Item Manager",
-    description:
-      "Built with Next.js 16, React 19, and Tailwind CSS, featuring item and category management with a clean, component-based architecture. Includes custom hooks, local storage handling, and modern UI elements to demonstrate scalable CRUD operations.",
-    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Custom Hooks", "Local Storage"],
-    live: "https://crud-omega-nine-60.vercel.app/",
+      "Single-page landing page built with React and a modular SCSS architecture following BEM methodology, with CSS animations and responsive breakpoints.",
+    tech: ["React.js", "SCSS", "BEM", "CSS Animations"],
+    live: "https://mercedes-amg-seven.vercel.app/",
   },
 ];
 

@@ -13,10 +13,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Ahmed | Front-End Developer",
+  title: "Mohamed Ahmed | Software Engineer",
   description:
-    "Front-End Developer specializing in React.js and Next.js. Building modern, fast & scalable web experiences.",
-  keywords: ["Front-End Developer", "React", "Next.js", "Portfolio", "Mohamed Ahmed"],
+    "Full-stack Software Engineer building production web apps with React, Next.js, Node.js, Express and PostgreSQL.",
+  keywords: ["Software Engineer", "Full-Stack Developer", "React", "Next.js", "Node.js", "PostgreSQL", "Portfolio", "Mohamed Ahmed"],
 };
 
 export default function RootLayout({

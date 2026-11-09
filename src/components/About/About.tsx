@@ -14,7 +14,7 @@ const highlights = [
     ),
     label: "Education",
     value: "BSc Computer Science",
-    sub: "Grade: Very Good",
+    sub: "Future Academy · 2021–2025 · Very Good",
   },
   {
     icon: (
@@ -24,8 +24,8 @@ const highlights = [
       </svg>
     ),
     label: "Experience",
-    value: "1+ Year",
-    sub: "Front-End Development",
+    value: "Software Engineer",
+    sub: "CEPAC · Nov 2025 – Present",
   },
   {
     icon: (
@@ -35,14 +35,25 @@ const highlights = [
       </svg>
     ),
     label: "Focus",
-    value: "Front-End",
-    sub: "React · Vue · Next.js · Nuxt.js",
+    value: "Full-Stack",
+    sub: "React · Next.js · Node.js · PostgreSQL",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    ),
+    label: "Languages",
+    value: "Arabic · English",
+    sub: "Native · Professional proficiency",
   },
 ];
 
 const skills = [
-  "React.js", "Next.js", "Vue.js", "Nuxt.js",
-  "TypeScript", "Tailwind CSS", "SCSS",
+  "React.js", "Next.js", "TypeScript", "Node.js",
+  "Express.js", "PostgreSQL", "Tailwind CSS",
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -66,18 +77,16 @@ export default function About() {
         {/* ── Left: bio + skills + CTA ── */}
         <motion.div className={styles.left} {...fadeUp(0.15)}>
           <h3 className={styles.intro}>
-            Front-End Developer based in{" "}
+            Software Engineer based in{" "}
             <span className="gradient-text">Cairo, Egypt</span>
           </h3>
 
           <p className={styles.bio}>
-            Front-End Developer with a <strong>BSc in Computer Science</strong> and proven experience
-            delivering responsive, high-performance web applications using <strong>React.js</strong>,{" "}
-            <strong>Next.js</strong>, <strong>Vue.js</strong>, and <strong>Nuxt.js</strong>. Built production UIs at a technical
-            internship and developed internal tooling at a transportation engineering firm. Comfortable
-            with full API integration workflows, component architecture design, and cross-framework
-            development — consistently focused on shipping clean, maintainable code that solves real
-            user problems.
+            Full-stack engineer building production web applications with <strong>React</strong>,{" "}
+            <strong>Next.js</strong>, <strong>Node.js</strong>, <strong>Express</strong>, and{" "}
+            <strong>PostgreSQL</strong>. Experienced in RESTful API design, JWT authentication,
+            responsive UI development, and Agile delivery, with a background in
+            transportation-engineering software and computer vision.
           </p>
 
           <div className={styles.skillsRow}>

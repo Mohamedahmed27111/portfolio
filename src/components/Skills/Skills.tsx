@@ -4,56 +4,59 @@ import { motion } from "framer-motion";
 import SectionWrapper from "@/components/SectionWrapper/SectionWrapper";
 import styles from "./Skills.module.scss";
 
+const icon = (children: React.ReactNode) => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    {children}
+  </svg>
+);
+
 const skillCategories = [
   {
-    title: "Languages",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-      </svg>
-    ),
-    skills: ["JavaScript", "TypeScript", "Python"],
-  },
-  {
     title: "Frontend",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    icon: icon(
+      <>
         <polyline points="16 18 22 12 16 6" />
         <polyline points="8 6 2 12 8 18" />
-      </svg>
+      </>
     ),
-    skills: ["React.js", "Next.js", "Vue.js", "Nuxt.js"],
+    skills: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "SCSS", "Responsive Design"],
   },
   {
-    title: "Styling",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-      </svg>
+    title: "Backend",
+    icon: icon(
+      <>
+        <rect x="2" y="3" width="20" height="8" rx="2" />
+        <rect x="2" y="13" width="20" height="8" rx="2" />
+        <path d="M6 7h.01M6 17h.01" />
+      </>
     ),
-    skills: ["Tailwind CSS", "SCSS", "Bootstrap"],
+    skills: [
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "RESTful API Design",
+      "JWT Authentication",
+      "Payment Gateway Integration",
+      "Database Schema Design",
+      "Server-Side Rendering",
+    ],
   },
   {
-    title: "Tools",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-      </svg>
-    ),
-    skills: ["Git", "GitHub", "Firebase"],
+    title: "CS Fundamentals",
+    icon: icon(<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />),
+    skills: ["OOP", "Data Structures", "Algorithms"],
   },
   {
-    title: "Design",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="13.5" cy="6.5" r=".5" />
-        <circle cx="17.5" cy="10.5" r=".5" />
-        <circle cx="8.5" cy="7.5" r=".5" />
-        <circle cx="6.5" cy="12.5" r=".5" />
-        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-      </svg>
+    title: "Tools & Workflow",
+    icon: icon(
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
     ),
-    skills: ["Figma", "Adobe Photoshop"],
+    skills: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "VS Code", "Agile/Scrum"],
+  },
+  {
+    title: "Additional",
+    icon: icon(<path d="M12 5v14M5 12h14" />),
+    skills: ["Python", "Jest (Testing)"],
   },
 ];
 
@@ -87,7 +90,7 @@ export default function Skills() {
         viewport={{ once: true }}
         transition={{ delay: 0.1 }}
       >
-        Skills & Technologies
+        Technical Skills
       </motion.h2>
 
       <motion.div
