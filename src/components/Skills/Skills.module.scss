@@ -22,28 +22,6 @@
   line-height: 1.1;
 }
 
-/* chips pop in one after another once their row is revealed */
-:global(.js) .row:not([data-in]) .list li {
-  opacity: 0;
-}
-
-.row[data-in] .list li {
-  animation: chipIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-
-  @for $i from 1 through 12 {
-    &:nth-child(#{$i}) {
-      animation-delay: #{0.15 + $i * 0.05}s;
-    }
-  }
-}
-
-@keyframes chipIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-}
-
 .list {
   display: flex;
   flex-wrap: wrap;

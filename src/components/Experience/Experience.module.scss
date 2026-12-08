@@ -21,16 +21,6 @@
   }
 }
 
-.stop[data-in] .station {
-  animation: stationPop 0.5s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
-}
-
-@keyframes stationPop {
-  from {
-    transform: scale(0);
-  }
-}
-
 .stop {
   position: relative;
   display: grid;

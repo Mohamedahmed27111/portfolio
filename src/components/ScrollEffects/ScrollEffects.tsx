@@ -12,18 +12,17 @@ import { useEffect } from "react";
  */
 export default function ScrollEffects() {
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
 
-    if (reduce) {
-      reveals.forEach((el) => el.setAttribute("data-in", ""));
+    if (motionPreference.matches || !("IntersectionObserver" in window)) {
       return;
     }
 
     const counters = new Map<Element, { to: number; suffix: string }>();
+    const countFrames = new Map<HTMLElement, number>();
     document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
       counters.set(el, { to: Number(el.dataset.count), suffix: el.dataset.suffix ?? "" });
-      el.textContent = `0${el.dataset.suffix ?? ""}`;
     });
 
     const countUp = (el: HTMLElement, to: number, suffix: string) => {
@@ -33,9 +32,10 @@ export default function ScrollEffects() {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         el.textContent = `${Math.round(to * eased)}${suffix}`;
-        if (t < 1) requestAnimationFrame(tick);
+        if (t < 1) countFrames.set(el, requestAnimationFrame(tick));
+        else countFrames.delete(el);
       };
-      requestAnimationFrame(tick);
+      countFrames.set(el, requestAnimationFrame(tick));
     };
 
     const io = new IntersectionObserver(
@@ -49,10 +49,11 @@ export default function ScrollEffects() {
           io.unobserve(el);
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -10% 0px" }
     );
     reveals.forEach((el) => io.observe(el));
     counters.forEach((_, el) => io.observe(el));
+    document.documentElement.classList.add("reveal-ready");
 
     const tracked = document.querySelectorAll<HTMLElement>("[data-progress]");
     let frame = 0;
@@ -75,8 +76,27 @@ export default function ScrollEffects() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      io.disconnect();
+      countFrames.forEach((frame, el) => {
+        cancelAnimationFrame(frame);
+        const counter = counters.get(el);
+        if (counter) el.textContent = `${counter.to}${counter.suffix}`;
+      });
+      countFrames.clear();
+      document.documentElement.classList.remove("reveal-ready");
+      reveals.forEach((el) => el.setAttribute("data-in", ""));
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+    motionPreference.addEventListener("change", onMotionPreferenceChange);
+
     return () => {
       io.disconnect();
+      document.documentElement.classList.remove("reveal-ready");
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);

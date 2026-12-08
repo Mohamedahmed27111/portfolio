@@ -19,7 +19,7 @@ const groups = [
     ],
   },
   { title: "CS fundamentals", skills: ["OOP", "Data structures", "Algorithms"] },
-  { title: "Tools and workflow", skills: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "VS Code", "Agile/Scrum"] },
+  { title: "Tools and workflow", skills: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "Agile/Scrum"] },
   { title: "Also", skills: ["Python", "Jest (testing)"] },
 ];
 

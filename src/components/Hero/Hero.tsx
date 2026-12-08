@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import styles from "./Hero.module.scss";
 
 const facts = [
@@ -16,18 +14,18 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.where} data-reveal="up">Software engineer in Cairo, Egypt</p>
           <h1 className={`display ${styles.name}`}>
-            <span className={styles.line} data-reveal="head" style={{ "--i": 1 } as React.CSSProperties}>
+            <span className={styles.line} data-reveal="head" style={{ "--i": 1 } as CSSProperties}>
               Mohamed
             </span>
-            <span className={styles.line} data-reveal="head" style={{ "--i": 2 } as React.CSSProperties}>
+            <span className={styles.line} data-reveal="head" style={{ "--i": 2 } as CSSProperties}>
               Ahmed
             </span>
           </h1>
-          <p className={styles.lead} data-reveal="up" style={{ "--i": 3 } as React.CSSProperties}>
+          <p className={styles.lead} data-reveal="up" style={{ "--i": 3 } as CSSProperties}>
             I build full-stack web apps with React, Next.js, Node.js, and PostgreSQL. Right now I&apos;m
             building Commuter, a ride-booking platform, at a transportation engineering firm.
           </p>
-          <div className={styles.buttons} data-reveal="up" style={{ "--i": 4 } as React.CSSProperties}>
+          <div className={styles.buttons} data-reveal="up" style={{ "--i": 4 } as CSSProperties}>
             <a href="#projects" className={styles.primary}>
               See my projects
             </a>
@@ -37,12 +35,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <motion.div
-          className={styles.plateSlot}
-          initial={{ x: 140, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.15 }}
-        >
+        <div className={styles.plateSlot} data-reveal="up">
           <div className={styles.float}>
           <div className={styles.plate} role="img" aria-label="A Cairo license plate with Mohamed Ahmed's initials and the year 2025">
             <span className={styles.bolt} style={{ left: 14 }} />
@@ -59,13 +52,16 @@ export default function Hero() {
           </div>
           </div>
           <p className={styles.caption}>Class of 2025. Built from CSS.</p>
-        </motion.div>
+        </div>
       </div>
 
       <dl className={`wrap ${styles.facts}`}>
         {facts.map((f, i) => (
-          <div key={f.value} className={styles.fact} data-reveal="up" style={{ "--i": i } as React.CSSProperties}>
-            <dt data-count={f.count} data-suffix={f.suffix}>{f.value}</dt>
+          <div key={f.value} className={styles.fact} data-reveal="up" style={{ "--i": i } as CSSProperties}>
+            <dt>
+              <span className="sr-only">{f.value}</span>
+              <span data-count={f.count} data-suffix={f.suffix} aria-hidden="true">{f.value}</span>
+            </dt>
             <dd>{f.text}</dd>
           </div>
         ))}

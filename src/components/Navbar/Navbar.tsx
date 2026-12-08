@@ -79,7 +79,7 @@ export default function Navbar() {
               <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
             </svg>
           </button>
-          <a href="/Mohamed_Ahmed_CV.pdf" download className={styles.cv}>
+          <a href="/Mohamed_Ahmed_CV.pdf?v=2026-12" download className={styles.cv}>
             Download CV
           </a>
           <button
@@ -101,7 +101,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="/Mohamed_Ahmed_CV.pdf" download onClick={() => setOpen(false)}>
+          <a href="/Mohamed_Ahmed_CV.pdf?v=2026-12" download onClick={() => setOpen(false)}>
             Download CV
           </a>
         </div>
