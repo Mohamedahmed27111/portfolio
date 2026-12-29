@@ -73,7 +73,6 @@ export const content = {
       tags: ["HTML", "CSS", "JavaScript"],
       images: [{ src: "/projects/ielts.jpg", alt: "IELTS Studio vocabulary screen" }],
       live: "https://ielts-jade-omega.vercel.app/",
-      code: "https://github.com/Mohamedahmed27111/IELTS",
     },
     {
       name: "MovieMaze",
@@ -82,7 +81,6 @@ export const content = {
       tags: ["React", "React Router", "TMDb API"],
       images: [{ src: "/projects/moviemaze.png", alt: "MovieMaze home page" }],
       live: "https://movie-maze-delta.vercel.app/",
-      code: "https://github.com/Mohamedahmed27111/Movie-Maze",
     },
     {
       name: "Mercedes-AMG F1",
@@ -91,7 +89,6 @@ export const content = {
       tags: ["React", "SCSS", "BEM"],
       images: [{ src: "/projects/mercedes-amg.png", alt: "Mercedes-AMG landing page" }],
       live: "https://mercedes-amg-seven.vercel.app/",
-      code: "https://github.com/Mohamedahmed27111/Mercedes-AMG",
     },
   ] satisfies Project[] as Project[],
 
