@@ -17,12 +17,12 @@ interface Project {
 }
 
 const COMMUTER_CODE_URL = ""; // TODO: add the Commuter repository URL.
-const MOVIEMAZE_CODE_URL = ""; // TODO: add the MovieMaze repository URL.
-const MERCEDES_CODE_URL = ""; // TODO: add the Mercedes-AMG repository URL.
+const MOVIEMAZE_CODE_URL = "https://github.com/Mohamedahmed27111/Movie-Maze";
+const MERCEDES_CODE_URL = "https://github.com/Mohamedahmed27111/Mercedes-AMG";
 
 const featured: Project = {
   title: "Commuter",
-  stack: "Next.js, TypeScript, Express.js, PostgreSQL",
+  stack: "Next.js, TypeScript, Express.js, PostgreSQL. Built at CEPAC",
   points: [
     "Passenger, driver, and admin portals backed by a REST API of 40+ endpoints covering booking, fare calculation, ratings, and notifications.",
     "Online payment gateway with server-side payment verification, plus a wallet that supports combined wallet-and-card payments.",
@@ -39,10 +39,10 @@ const featured: Project = {
 const others: Project[] = [
   {
     title: "Arabic License Plate Recognition",
-    stack: "Python, React, REST API. Graduation project, grade A+",
+    stack: "Python (FastAPI), YOLOv9, OpenCV, PaddleOCR, EasyOCR, React, Firebase. Graduation project, grade A+",
     points: [
-      "Led a team of 6 students to build a computer vision system for Arabic license plates: 96% recognition accuracy across 500+ test images.",
-      "Designed a React frontend that talks to the Python backend over a REST API, and presented live technical demos.",
+      "Led a team of 6. YOLOv9 finds the plate, then PaddleOCR and EasyOCR read several OpenCV-enhanced copies of it and the most frequent reading wins. It reached 96% accuracy on 500+ test images.",
+      "Two React web apps, for parking and for compound gates, work with a FastAPI back end and Firebase.",
     ],
     image: "/projects/license-plate.png",
     imageAlt: "Arabic license plate recognition project interface and results",

@@ -4,7 +4,7 @@ import styles from "./Hero.module.scss";
 const facts = [
   { value: "96%", count: 96, suffix: "%", text: "recognition accuracy on 500+ test images, Arabic license plate system" },
   { value: "40+", count: 40, suffix: "+", text: "REST endpoints behind Commuter's passenger, driver, and admin portals" },
-  { value: "400h", count: 400, suffix: "h", text: "front-end bootcamp, followed by a full-stack role at CEPAC" },
+  { value: "400h", count: 400, suffix: "h", text: "front-end training, followed by a full-stack role at CEPAC" },
 ];
 
 export default function Hero() {
@@ -23,7 +23,7 @@ export default function Hero() {
           </h1>
           <p className={styles.lead} data-reveal="up" style={{ "--i": 3 } as CSSProperties}>
             I build full-stack web apps with React, Next.js, Node.js, and PostgreSQL. Right now I&apos;m
-            building Commuter, a ride-booking platform, at a transportation engineering firm.
+            at CEPAC, building a ride-booking platform.
           </p>
           <div className={styles.buttons} data-reveal="up" style={{ "--i": 4 } as CSSProperties}>
             <a href="#projects" className={styles.primary}>

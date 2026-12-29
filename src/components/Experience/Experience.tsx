@@ -3,14 +3,16 @@ import styles from "./Experience.module.scss";
 const experiences = [
   {
     role: "Software Engineer",
-    org: "CEPAC, transportation engineering firm",
+    org: "CEPAC",
     place: "Cairo, Egypt",
     period: "Nov 2025 – present",
     current: true,
     bullets: [
-      "Build Commuter, a full-stack ride-booking platform, using Next.js server-side rendering for SEO-critical pages, an Express.js REST API, and a PostgreSQL database with an indexed schema for efficient queries.",
-      "Build a responsive UI with TypeScript and Tailwind CSS, implementing JWT authentication, form validation with error handling, and dynamic routing for user workflows.",
-      "Collaborate in an Agile team (sprint planning, daily standups, code reviews) and conduct competitive analysis to turn market insights into prioritized feature requirements.",
+      "Built the passenger, driver and admin portals of a ride-booking platform. The REST API behind them has 40+ endpoints for booking, fare calculation, ratings and notifications.",
+      "Connected an online payment gateway with server-side verification, and added a wallet that can be used together with a card.",
+      "Wrote the trip cancellation rules for refunds and penalties, and the driver sign-up flow with document upload and verification.",
+      "Build features with Next.js, TypeScript, Tailwind CSS, Express and PostgreSQL, including JWT login, form validation and server-side rendering for search engine optimization (SEO).",
+      "Compared competing products to help decide which features to build first.",
     ],
   },
   {
@@ -20,8 +22,7 @@ const experiences = [
     period: "Oct 2024 – Apr 2025",
     current: false,
     bullets: [
-      "Annotated LiDAR sensor data and images for machine learning datasets, ensuring quality standards for autonomous systems projects.",
-      "Processed and labeled data according to project specifications as part of computer vision workflows.",
+      "Labeled LiDAR data and images for machine learning datasets used in autonomous systems, following the guidelines and quality checks of each project.",
     ],
   },
   {
@@ -31,23 +32,24 @@ const experiences = [
     period: "May 2024 – Aug 2024",
     current: false,
     bullets: [
-      "Completed an intensive 400-hour front-end bootcamp, building hands-on projects with modern frameworks and Tailwind CSS component architecture.",
-      "Integrated RESTful APIs using asynchronous data fetching and error handling patterns within a component-based architecture.",
+      "Completed 400 hours of front-end training and built practice projects with Tailwind CSS components.",
+      "Connected pages to REST APIs with async requests and error handling.",
+      "Worked in an Agile team with sprint planning, daily standups and code reviews.",
     ],
   },
 ];
 
 const certifications = [
   {
-    name: "Google Developer Student Clubs (GDSC) core team member",
+    name: "Google Developer Student Clubs core team member, Future Academy, 2023–2024",
     href: "https://drive.google.com/file/d/1TE3m3Mob_HIuYSoeF2AiuLVsbj-MCUbN/view",
   },
   {
-    name: "Full Stack Web Development certificate",
+    name: "Full Stack Diploma (180 hours), Instant Software Solutions, Dec 2023",
     href: "https://drive.google.com/file/d/1vyd7hdtVWnaLf5Uxf3uhtTYEpo_jGRLQ/view",
   },
   {
-    name: "Front-End Development training certificate",
+    name: "Front-End Development training, WebStdy, Aug 2024",
     href: "https://drive.google.com/file/d/1Df3btKVQQyieBk9Dp3U1LCDrG5tj3kQ-/view",
   },
 ];
