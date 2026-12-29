@@ -18,7 +18,6 @@ export type Job = { title: string; when: string; text: string };
 export const content = {
   name: "Mohamed Ahmed",
   role: "full-stack engineer",
-  plate: { letters: ["م", "ح", "م", "د"], digits: ["٢", "٠", "٢", "٥"] },
   intro:
     "I'm a full-stack software engineer in Cairo. I build web apps with React, Next.js, Node.js and PostgreSQL, and I'm open to remote work.",
 

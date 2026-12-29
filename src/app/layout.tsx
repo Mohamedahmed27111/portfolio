@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource-variable/figtree/wght.css";
-import "@fontsource-variable/alexandria/wght.css";
 import "./globals.css";
 import { siteEmail, siteUrl, socialLinks } from "@/lib/site";
 

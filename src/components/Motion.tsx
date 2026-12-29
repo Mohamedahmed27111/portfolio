@@ -22,15 +22,12 @@ function start() {
 
   const hero = $(".hero");
   const heroName = $$(".name span");
-  const wrap = $(".platewrap");
   const sub = $(".hero .sub");
   const acts = $(".hero .acts");
   const flash = $(".flash");
   const road = $(".road");
-  const plate = $(".plate");
   const more = $(".more");
   const track = $("#track");
-  let plateShift = 0;
   let travel = 0;
 
   /* road through any number of stops */
@@ -97,17 +94,15 @@ function start() {
   const unless = (still: number, get: () => number) => () => (shortScreen.matches ? still : get());
 
   scene(unless(0, pinned(hero)), (p) => {
-    const a = ease(clamp(p / 0.42));
-    const z = clamp((p - 0.34) / 0.52);
-    heroName.forEach((s, i) => (s.style.transform = `translateX(${(i < heroName.length / 2 ? -1 : 1) * a * 70}vw)`));
-    wrap.style.transform = `translateY(${plateShift * a}px) scale(${1 + a * 0.18 + z * z * z * 13})`;
+    const a = ease(clamp((p - 0.04) / 0.8));
+    heroName.forEach((s, i) => (s.style.transform = `translateX(${(i < heroName.length / 2 ? -1 : 1) * a * 48}vw) scale(${1 + a * 0.7})`));
     [sub, acts].forEach((e) => {
       e.style.opacity = String(1 - clamp(p / 0.2));
       e.style.transform = `translateY(${p * 200}px)`;
     });
     acts.style.visibility = p > 0.2 ? "hidden" : "";
     road.style.setProperty("--dash", `${p * 1800}px`);
-    flash.style.opacity = String(clamp((p - 0.64) / 0.22));
+    flash.style.opacity = String(clamp((p - 0.36) / 0.46));
   });
   scene(unless(1, pinned($(".say"))), (p) => {
     const lit = clamp(p / 0.8) * words.length;
@@ -185,8 +180,6 @@ function start() {
   function measure() {
     width = innerWidth;
     height = innerHeight;
-    wrap.style.transform = "";
-    plateShift = height / 2 - (wrap.offsetTop + wrap.offsetHeight / 2);
     travel = Math.max(0, track.scrollWidth - root.clientWidth);
     more.style.height = `${travel * 0.75 + height}px`;
     buildRoad();
@@ -198,16 +191,6 @@ function start() {
   addEventListener("resize", () => (innerWidth !== width || Math.abs(innerHeight - height) > 120 ? measure() : kick()), { signal });
   addEventListener("load", measure, { signal });
   document.fonts?.ready.then(() => !signal.aborted && measure());
-
-  addEventListener(
-    "pointermove",
-    (e) => {
-      if (scrollY > innerHeight * 0.3 || e.pointerType === "touch") return;
-      plate.style.setProperty("--ry", `${(e.clientX / innerWidth - 0.5) * 22}deg`);
-      plate.style.setProperty("--rx", `${(0.5 - e.clientY / innerHeight) * 16}deg`);
-    },
-    { passive: true, signal },
-  );
 
   return () => {
     off.abort();
