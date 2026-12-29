@@ -14,7 +14,7 @@ function start() {
   const off = new AbortController();
   const { signal } = off;
   // Too short for pinned screens (a phone held sideways): globals.css lays the page out flat.
-  const shortScreen = matchMedia("(max-height: 560px)");
+  const shortScreen = matchMedia("(max-height: 500px)");
 
   const words = $$("#say .w");
   words.forEach((w) => (w.style.opacity = ".13"));
