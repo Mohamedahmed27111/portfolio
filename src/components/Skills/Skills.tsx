@@ -10,7 +10,10 @@ const groups = [
     skills: [
       "Node.js",
       "Express.js",
+      "FastAPI",
       "PostgreSQL",
+      "SQL",
+      "Firebase Firestore",
       "RESTful API design",
       "JWT authentication",
       "Payment gateway integration",
@@ -19,8 +22,8 @@ const groups = [
     ],
   },
   { title: "CS fundamentals", skills: ["OOP", "Data structures", "Algorithms"] },
-  { title: "Tools and workflow", skills: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "Agile/Scrum"] },
-  { title: "Also", skills: ["Python", "Jest (testing)"] },
+  { title: "Tools and workflow", skills: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "Jest (testing)", "Agile/Scrum"] },
+  { title: "Computer vision", skills: ["Python", "YOLOv9", "OpenCV", "PaddleOCR", "EasyOCR"] },
 ];
 
 export default function Skills() {
