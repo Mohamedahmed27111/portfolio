@@ -28,7 +28,7 @@ export const content = {
 
   skills: [
     { title: "Front end", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind", "SCSS"] },
-    { title: "Back end", items: ["Node.js", "Express", "FastAPI", "PostgreSQL", "SQL", "Firebase", "REST", "JWT", "Payment gateways"] },
+    { title: "Back end", items: ["Node.js", "Express", "FastAPI", "PostgreSQL", "SQL", "REST", "JWT", "Payment gateways"] },
     { title: "Computer vision", items: ["Python", "YOLOv9", "OpenCV", "PaddleOCR", "EasyOCR"] },
     { title: "Tools", items: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "Jest", "Agile and Scrum"] },
   ],
@@ -127,7 +127,7 @@ export const content = {
     text: "If you have a role that fits, send me a time for a call or an interview. I'd like the chance to show you what I can do.",
     email: siteEmail,
     phone: "+20 100 659 0914",
-    cv: "/Mohamed_Ahmed_CV.pdf?v=2026-12",
+    cv: "/Mohamed_Ahmed_CV.pdf?v=2026-12-29",
     github: "https://github.com/Mohamedahmed27111",
     linkedin: "https://www.linkedin.com/in/mohamed-ahmed-1b036527b/",
     city: "Cairo",
