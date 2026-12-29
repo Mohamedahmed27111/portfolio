@@ -45,33 +45,6 @@ export default function Home() {
                 <span key={i}>{w}</span>
               ))}
             </h1>
-            <div className="platewrap" aria-hidden="true">
-              <div className="drop">
-                <div className="plate">
-                  <div className="band">
-                    <span>EGYPT</span>
-                    <span lang="ar">مصر</span>
-                  </div>
-                  <div className="body">
-                    <div className="digits" dir="ltr">
-                      {C.plate.digits.map((d, i) => (
-                        <i key={i}>{d}</i>
-                      ))}
-                    </div>
-                    <div className="split" />
-                    <div className="letters" dir="rtl" lang="ar">
-                      {C.plate.letters.map((l, i) => (
-                        <i key={i}>{l}</i>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="det">
-                  <b>{C.role}</b>
-                </div>
-                <div className="beam" />
-              </div>
-            </div>
             <p className="sub">{C.intro}</p>
             <div className="acts">
               <a className="btn solid" href={contact.cv} {...external}>Download CV</a>
