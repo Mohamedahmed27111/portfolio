@@ -24,12 +24,11 @@ export const content = {
   about: "I like working on both sides of an app. I make the screens, then the API and the database that feed them.",
   highlight: "both sides of an app.",
 
-  band: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Express", "Python", "FastAPI"],
+  band: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Express", "Python"],
 
   skills: [
     { title: "Front end", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind", "SCSS"] },
-    { title: "Back end", items: ["Node.js", "Express", "FastAPI", "PostgreSQL", "SQL", "REST", "JWT", "Payment gateways"] },
-    { title: "Computer vision", items: ["Python", "YOLOv9", "OpenCV", "PaddleOCR", "EasyOCR"] },
+    { title: "Back end", items: ["Node.js", "Express", "Python", "PostgreSQL", "SQL", "REST", "JWT", "Payment gateways"] },
     { title: "Tools", items: ["Git", "GitHub", "Vercel", "CI/CD", "Postman", "Jest", "Agile and Scrum"] },
   ],
 
@@ -56,7 +55,7 @@ export const content = {
       name: "Arabic Plate Recognition",
       role: "Graduation project (A+). I led a team of 6",
       text: "It reads Egyptian number plates for a parking system and a compound gate. Accuracy was 96%.",
-      tags: ["YOLOv9", "PaddleOCR", "FastAPI", "React"],
+      tags: ["YOLOv9", "PaddleOCR", "Python", "React"],
       images: [
         { src: "/projects/dash.jpg", alt: "Parking dashboard" },
         { src: "/projects/scanning.jpg", alt: "Scanning a car photo" },
@@ -127,7 +126,7 @@ export const content = {
     text: "If you have a role that fits, send me a time for a call or an interview. I'd like the chance to show you what I can do.",
     email: siteEmail,
     phone: "+20 100 659 0914",
-    cv: "/Mohamed_Ahmed_CV.pdf?v=2026-12-29",
+    cv: "/Mohamed_Ahmed_CV.pdf?v=2026-12-30",
     github: "https://github.com/Mohamedahmed27111",
     linkedin: "https://www.linkedin.com/in/mohamed-ahmed-1b036527b/",
     city: "Cairo",
