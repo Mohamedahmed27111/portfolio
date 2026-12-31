@@ -8,6 +8,16 @@ Built with Next.js, React and TypeScript, with plain CSS, and deployed on Vercel
 
 The text on the page is in `src/content.ts`, so a new job or project only needs a change there.
 
+## Where things are
+
+```
+src/app/               the page, the layout and the contact API route
+src/components/        the form, the slideshow and the other interactive parts
+src/components/scroll/ the scroll animations, one file per part of the page
+src/lib/               site details and the rules for the contact form
+tests/                 tests for the contact form and its API route
+```
+
 ## Run it locally
 
 ```bash
@@ -16,6 +26,12 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+To run the tests:
+
+```bash
+npm test
+```
 
 For the contact form to send, add your Resend key to `.env.local`:
 
