@@ -1,40 +1,31 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { contactLimits, validateContact, type ContactData, type ContactErrors } from "@/lib/contact";
 import { siteEmail } from "@/lib/site";
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
-}
-
-type FormErrors = Partial<Record<keyof ContactFormData, string>>;
+const emptyForm: ContactData = { name: "", email: "", message: "" };
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState<ContactFormData>({ name: "", email: "", message: "" });
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [formData, setFormData] = useState<ContactData>(emptyForm);
+  const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
   const validate = (): boolean => {
-    const next: FormErrors = {};
-    if (!formData.name.trim()) next.name = "Enter your name.";
-    if (!formData.email.trim()) next.email = "Enter your email address.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) next.email = "Enter a valid email address, like name@example.com.";
-    if (!formData.message.trim()) next.message = "Write a message.";
-    else if (formData.message.trim().length < 10) next.message = "Write at least 10 characters.";
+    const next = validateContact(formData);
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
+  // The server cannot send right now, so hand the message to the visitor's mail app.
+  // The fields stay filled in case no mail app opens.
   const openMailtoFallback = () => {
     const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
     window.location.href = `mailto:${siteEmail}?subject=${subject}&body=${body}`;
-    setStatus("success");
-    setStatusMessage("Your email app should open with the message ready to send.");
-    setFormData({ name: "", email: "", message: "" });
+    setStatus("idle");
+    setStatusMessage(`Your email app should open with the message ready. If it doesn't, copy your message and email ${siteEmail}.`);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -68,17 +59,19 @@ export default function ContactForm() {
 
       setStatus("success");
       setStatusMessage("Your message has been sent. Thanks for getting in touch.");
-      setFormData({ name: "", email: "", message: "" });
+      setFormData(emptyForm);
     } catch {
       setStatus("error");
       setStatusMessage("We couldn't reach the contact service. Please try again or email me directly.");
     }
   };
 
-  const set = (key: keyof ContactFormData) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setFormData({ ...formData, [key]: e.target.value });
+  const set = (key: keyof ContactData) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { value } = e.target;
+    setFormData((current) => ({ ...current, [key]: value }));
+  };
 
-  const field = (key: keyof ContactFormData) => ({
+  const field = (key: keyof ContactData) => ({
     id: key,
     value: formData[key],
     onChange: set(key),
@@ -86,7 +79,7 @@ export default function ContactForm() {
     "aria-describedby": errors[key] ? `${key}-error` : undefined,
   });
 
-  const error = (key: keyof ContactFormData) =>
+  const error = (key: keyof ContactData) =>
     errors[key] && (
       <span id={`${key}-error`} className="err" role="alert">
         {errors[key]}
@@ -103,17 +96,17 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="name">Name</label>
-          <input type="text" autoComplete="name" maxLength={100} {...field("name")} />
+          <input type="text" autoComplete="name" maxLength={contactLimits.nameMax} {...field("name")} />
           {error("name")}
         </div>
         <div>
           <label htmlFor="email">Email</label>
-          <input type="email" autoComplete="email" maxLength={200} {...field("email")} />
+          <input type="email" autoComplete="email" maxLength={contactLimits.emailMax} {...field("email")} />
           {error("email")}
         </div>
         <div>
           <label htmlFor="message">Message</label>
-          <textarea rows={5} maxLength={2000} {...field("message")} />
+          <textarea rows={5} maxLength={contactLimits.messageMax} {...field("message")} />
           {error("message")}
         </div>
         <button type="submit" className="btn solid" disabled={status === "loading"}>

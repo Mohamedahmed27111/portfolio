@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Picture } from "@/content";
 
@@ -25,8 +26,19 @@ export default function Frames({ images }: { images: Picture[] }) {
     >
       <div className="frames">
         {images.map((img, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={img.src} src={img.src} alt={img.alt} className={i === current ? "on" : ""} />
+          <Image
+            key={img.src}
+            src={img.src}
+            alt={img.alt}
+            width={img.width}
+            height={img.height}
+            sizes="(max-width: 1100px) 92vw, 960px"
+            quality={85}
+            // The first picture loads with the page so a project is never blank as it slides in.
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority="low"
+            className={i === current ? "on" : ""}
+          />
         ))}
       </div>
       {images.length > 1 && (
