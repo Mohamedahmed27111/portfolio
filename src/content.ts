@@ -1,7 +1,7 @@
 // Everything written on the page lives here. Change this file, not the design.
 import { siteEmail } from "@/lib/site";
 
-export type Picture = { src: string; alt: string };
+export type Picture = { src: string; alt: string; width: number; height: number };
 
 export type Project = {
   name: string;
@@ -48,7 +48,7 @@ export const content = {
       role: "I did the design, front end and back end at CEPAC",
       text: "People book a private or shared ride around Greater Cairo. Passengers, drivers and admins each have their own portal, and payments are checked on the server.",
       tags: ["Next.js", "TypeScript", "Express", "PostgreSQL"],
-      images: [{ src: "/projects/commuter.png", alt: "Commuter home page" }],
+      images: [{ src: "/projects/commuter.png", alt: "Commuter home page", width: 1264, height: 529 }],
       live: "https://commuter.site/",
     },
     {
@@ -57,11 +57,11 @@ export const content = {
       text: "It reads Egyptian number plates for a parking system and a compound gate. Accuracy was 96%.",
       tags: ["YOLOv9", "PaddleOCR", "Python", "React"],
       images: [
-        { src: "/projects/dash.jpg", alt: "Parking dashboard" },
-        { src: "/projects/scanning.jpg", alt: "Scanning a car photo" },
-        { src: "/projects/result.jpg", alt: "Recognised plate in the form" },
-        { src: "/projects/history.jpg", alt: "Parking records" },
-        { src: "/projects/admin.jpg", alt: "Compound gate access requests" },
+        { src: "/projects/dash.jpg", alt: "Parking dashboard", width: 1121, height: 581 },
+        { src: "/projects/scanning.jpg", alt: "Scanning a car photo", width: 1121, height: 581 },
+        { src: "/projects/result.jpg", alt: "Recognised plate in the form", width: 1121, height: 581 },
+        { src: "/projects/history.jpg", alt: "Parking records", width: 1121, height: 581 },
+        { src: "/projects/admin.jpg", alt: "Compound gate access requests", width: 1121, height: 518 },
       ],
       code: "https://github.com/Mohamedahmed27111/Graduation-Project",
     },
@@ -70,7 +70,7 @@ export const content = {
       role: "Personal project",
       text: "A site for IELTS practice: 500 vocabulary words with flashcards, 24 reading passages and a timed reading test.",
       tags: ["HTML", "CSS", "JavaScript"],
-      images: [{ src: "/projects/ielts.jpg", alt: "IELTS Studio vocabulary screen" }],
+      images: [{ src: "/projects/ielts.jpg", alt: "IELTS Studio vocabulary screen", width: 1280, height: 529 }],
       live: "https://ielts-jade-omega.vercel.app/",
     },
     {
@@ -78,15 +78,15 @@ export const content = {
       role: "Personal project",
       text: "Look up films, including what's trending, top rated and coming soon. The data comes from the TMDb API.",
       tags: ["React", "React Router", "TMDb API"],
-      images: [{ src: "/projects/moviemaze.png", alt: "MovieMaze home page" }],
+      images: [{ src: "/projects/moviemaze.png", alt: "MovieMaze home page", width: 1264, height: 495 }],
       live: "https://movie-maze-delta.vercel.app/",
     },
     {
       name: "Mercedes-AMG F1",
       role: "Personal project",
-      text: "A landing page about the Formula 1 team. I styled it in SCSS and named the classes with BEM.",
-      tags: ["React", "SCSS", "BEM"],
-      images: [{ src: "/projects/mercedes-amg.png", alt: "Mercedes-AMG landing page" }],
+      text: "A landing page about the Formula 1 team, built with React and SCSS.",
+      tags: ["React", "SCSS"],
+      images: [{ src: "/projects/mercedes-amg.png", alt: "Mercedes-AMG landing page", width: 1264, height: 529 }],
       live: "https://mercedes-amg-seven.vercel.app/",
     },
   ] satisfies Project[] as Project[],
