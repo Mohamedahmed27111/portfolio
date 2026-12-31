@@ -1,6 +1,5 @@
+import { validateContact } from "@/lib/contact";
 import { siteEmail } from "@/lib/site";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -27,19 +26,14 @@ export async function POST(request: Request) {
     return Response.json({ message: "Complete all fields before sending." }, { status: 400 });
   }
 
+  const [firstError] = Object.values(validateContact({ name, email, message }));
+  if (firstError) {
+    return Response.json({ message: firstError }, { status: 400 });
+  }
+
   const trimmedName = name.trim();
   const trimmedEmail = email.trim();
   const trimmedMessage = message.trim();
-
-  if (!trimmedName || trimmedName.length > 100) {
-    return Response.json({ message: "Enter a name of 1 to 100 characters." }, { status: 400 });
-  }
-  if (!emailPattern.test(trimmedEmail) || trimmedEmail.length > 200) {
-    return Response.json({ message: "Enter a valid email address." }, { status: 400 });
-  }
-  if (trimmedMessage.length < 10 || trimmedMessage.length > 2000) {
-    return Response.json({ message: "Write a message between 10 and 2,000 characters." }, { status: 400 });
-  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
